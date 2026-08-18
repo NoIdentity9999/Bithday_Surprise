@@ -356,10 +356,57 @@
                 font-size: 2.5rem;
             }
         }
+        .last-music-toggle {
+
+            position: fixed;
+
+            top:
+            max(
+                16px,
+                env(safe-area-inset-top)
+                );
+
+            right: 16px;
+
+            width: 46px;
+            height: 46px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background:
+            rgba(255, 105, 180, 0.92);
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 5px 18px
+                rgba(255, 105, 180, 0.35);
+
+            z-index: 9999;
+
+            -webkit-tap-highlight-color:
+                transparent;
+}
     </style>
 </head>
 
 <body>
+    <button
+        id="musicToggle"
+        class="last-music-toggle"
+        aria-label="Play or pause music"
+    >
     <div class="magic-sparkles"></div>
     <div class="floating-hearts">
         <!-- Hearts will be generated via CSS -->
@@ -404,6 +451,158 @@
         <p>You deserve all the joy in the world—keep shining and spreading your beautiful energy.✨</p>
         <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
     </section>
+    <audio
+    id="bgMusic"
+    loop
+    preload="auto"
+>
+    <source
+        src="music/birthdaysong.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+
+<script>
+
+    const bgMusic =
+        document.getElementById(
+            'bgMusic'
+        );
+
+    const musicToggle =
+        document.getElementById(
+            'musicToggle'
+        );
+
+
+    const savedTime =
+        sessionStorage.getItem(
+            'musicTime'
+        );
+
+
+    if (
+        savedTime !== null &&
+        bgMusic
+        ) {
+
+        const time =
+            Number(savedTime);
+
+        if (!Number.isNaN(time)) {
+
+            bgMusic.currentTime =
+                time;
+            }
+        }
+
+
+    if (bgMusic) {
+
+        bgMusic.volume =
+            0.4;
+        }
+
+
+    function updateMusicButton() {
+
+        if (
+            !musicToggle ||
+            !bgMusic
+        ) return;
+
+
+        musicToggle.textContent =
+            bgMusic.paused
+                ? '🔇'
+                : '🎵';
+        }
+
+
+    async function playMusic() {
+
+        if (!bgMusic) return;
+
+
+        try {
+
+            await bgMusic.play();
+
+            sessionStorage.setItem(
+                'musicShouldPlay',
+                'true'
+            );
+
+        } catch (error) {
+
+            console.log(
+                'Waiting for user interaction to resume music.'
+            );
+        }
+        updateMusicButton();
+    }
+
+
+    if (
+        sessionStorage.getItem(
+            'musicShouldPlay'
+        ) === 'true'
+        ) {
+
+        playMusic();
+        }
+
+
+    if (
+        musicToggle &&
+        bgMusic
+    ) {
+
+        musicToggle.addEventListener(
+            'click',
+            async () => {
+
+                if (bgMusic.paused) {
+
+                    await playMusic();
+
+                } else {
+
+                    bgMusic.pause();
+
+                    sessionStorage.setItem(
+                        'musicShouldPlay',
+                        'false'
+                    );
+
+                    updateMusicButton();
+                }
+            }
+        );
+    }
+
+
+    if (bgMusic) {
+
+        bgMusic.addEventListener(
+            'timeupdate',
+            () => {
+
+                sessionStorage.setItem(
+                    'musicTime',
+                    String(
+                        bgMusic.currentTime
+                    )
+                );
+            }
+        );
+    }
+
+
+    updateMusicButton();
+
+</script>
 </body>
 
 </html>

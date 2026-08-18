@@ -1,108 +1,235 @@
-// Cursor following effect
-const cursor = document.querySelector('.cursor');
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
+// ======================================
+// Typing Effect
+// ======================================
 
-// Typing effect for greeting
-const greetingText = "You're the most adorable human i ever met! Happy Birthday Baby or should i say No_Baby5316 💖";
-const greetingElement = document.querySelector('.greeting');
+const greetingText =
+    "You're the most adorable human i ever met! Happy Birthday Baby or should i say No_Baby5316 💖";
+
+const greetingElement =
+    document.querySelector('.greeting');
+
 let charIndex = 0;
 
 function typeGreeting() {
+
     if (charIndex < greetingText.length) {
-        greetingElement.textContent += greetingText.charAt(charIndex);
+
+        greetingElement.textContent +=
+            greetingText.charAt(charIndex);
+
         charIndex++;
+
         setTimeout(typeGreeting, 100);
     }
 }
 
-// Create floating elements
-const floatingElements = ['💖', '✨', '🌸', '💫', '💕'];
+
+// ======================================
+// Floating Elements
+// ======================================
+
+const floatingElements = [
+    '💖',
+    '✨',
+    '🌸',
+    '💫',
+    '💕'
+];
+
 function createFloating() {
-    const element = document.createElement('div');
+
+    const element =
+        document.createElement('div');
+
     element.className = 'floating';
-    element.textContent = floatingElements[Math.floor(Math.random() * floatingElements.length)];
-    element.style.left = Math.random() * 100 + 'vw';
-    element.style.top = Math.random() * 100 + 'vh';
-    element.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+    element.textContent =
+        floatingElements[
+            Math.floor(
+                Math.random() *
+                floatingElements.length
+            )
+        ];
+
+    element.style.left =
+        Math.random() * 100 + 'vw';
+
+    element.style.top =
+        Math.random() * 100 + 'vh';
+
+    element.style.fontSize =
+        (Math.random() * 20 + 20) + 'px';
+
     document.body.appendChild(element);
 
     gsap.to(element, {
+
         y: -500,
-        x: Math.random() * 100 - 50,
-        rotation: Math.random() * 360,
-        duration: Math.random() * 5 + 5,
+
+        x:
+            Math.random() * 100 - 50,
+
+        rotation:
+            Math.random() * 360,
+
+        duration:
+            Math.random() * 5 + 5,
+
         opacity: 1,
+
         ease: "none",
-        onComplete: () => element.remove()
+
+        onComplete: () =>
+            element.remove()
     });
 }
 
-// Initialize animations
+
+// ======================================
+// Initial Page Animations
+// ======================================
+
 window.addEventListener('load', () => {
-    // Title animation
+
     gsap.to('h1', {
+
         opacity: 1,
+
         duration: 1,
+
         y: 20,
+
         ease: "bounce.out"
     });
 
-    // Button animation
+
     gsap.to('.cta-button', {
+
         opacity: 1,
+
         duration: 1,
+
         y: -20,
+
         ease: "back.out"
     });
 
-    // Start typing effect
+
     typeGreeting();
 
-    // Create floating elements periodically
-    setInterval(createFloating, 1000);
+
+    setInterval(
+        createFloating,
+        1000
+    );
 });
 
-// Hover effects
-       // Hover effects
-       document.querySelectorAll('.cta-button').forEach(button => {
-        button.addEventListener('mouseenter', () => {
-            gsap.to(button, {
-                scale: 1.1,
-                duration: 0.3
-            });
-        });
 
-        button.addEventListener('mouseleave', () => {
-            gsap.to(button, {
+// ======================================
+// Enter Button
+// ======================================
+
+const enterButton =
+    document.querySelector('.cta-button');
+
+const bgMusic =
+    document.getElementById('bgMusic');
+
+
+enterButton.addEventListener(
+    'mouseenter',
+    () => {
+
+        // Hover animations only really matter on desktop.
+
+        if (
+            window.matchMedia(
+                '(hover: hover) and (pointer: fine)'
+            ).matches
+        ) {
+
+            gsap.to(
+                enterButton,
+                {
+                    scale: 1.1,
+                    duration: 0.3
+                }
+            );
+        }
+    }
+);
+
+
+enterButton.addEventListener(
+    'mouseleave',
+    () => {
+
+        gsap.to(
+            enterButton,
+            {
                 scale: 1,
                 duration: 0.3
-            });
-        });
+            }
+        );
+    }
+);
 
-        // Smooth page transition on click
-        // Smooth page transition + start background music
-        button.addEventListener('click', () => {
-            const music = document.getElementById('bgMusic');
 
-            // Start music after user interaction
-            music.volume = 0.4;
-            music.play();
+enterButton.addEventListener(
+    'click',
+    async () => {
 
-            gsap.to('body', {
+        // Prevent accidental double taps.
+        enterButton.disabled = true;
+
+
+        if (bgMusic) {
+
+            bgMusic.volume = 0.4;
+
+            try {
+
+                await bgMusic.play();
+
+                sessionStorage.setItem(
+                    'musicShouldPlay',
+                    'true'
+                );
+
+            } catch (error) {
+
+                console.log(
+                    "Music couldn't start:",
+                    error
+                );
+            }
+        }
+
+
+        gsap.to(
+            'body',
+            {
+
                 opacity: 0,
-                duration: 1.5,
+
+                duration: 1.2,
+
                 onComplete: () => {
 
-                    // Save current song position
-                    sessionStorage.setItem(
-                    'musicTime',
-                    music.currentTime
-                );
-                window.location.href = 'cause.html';
+                    if (bgMusic) {
+
+                        sessionStorage.setItem(
+                            'musicTime',
+                            String(
+                                bgMusic.currentTime
+                            )
+                        );
+                    }
+
+                    window.location.href =
+                        'cause.html';
+                }
             }
-        });
-    });
-});
+        );
+    }
+);
