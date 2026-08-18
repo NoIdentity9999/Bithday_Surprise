@@ -385,7 +385,7 @@ function displayNewReason() {
 
 
         reasonCounter.textContent =
-            `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
+            `Reason ${currentReasonIndex + 1} of ${reasons.length} to love you 💗`;
 
 
         currentReasonIndex++;
