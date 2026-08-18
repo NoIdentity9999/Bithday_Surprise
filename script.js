@@ -3,7 +3,7 @@
 // ======================================
 
 const greetingText =
-    "You're the most adorable human i ever met! Happy Birthday Baby or should i say No_Baby5316 💖";
+    "You're the most adorable human i ever met! \n Happy Birthday Baby or should i say No_Baby5316 💖";
 
 const greetingElement =
     document.querySelector('.greeting');

@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Our Beautiful Memories ✨</title>
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
 
@@ -14,22 +16,42 @@
             box-sizing: border-box;
         }
 
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg,
-                    #ffd1dc 0%,
-                    #e6e6fa 25%,
-                    #ffefd5 50%,
-                    #e6e6fa 75%,
-                    #ffd1dc 100%);
+            min-height: 100dvh;
+
+            background: linear-gradient(
+                135deg,
+                #ffd1dc 0%,
+                #e6e6fa 25%,
+                #ffefd5 50%,
+                #e6e6fa 75%,
+                #ffd1dc 100%
+            );
+
             background-size: 400% 400%;
             animation: gradientFlow 15s ease infinite;
+
             font-family: 'Quicksand', sans-serif;
+
             overflow-x: hidden;
+
             color: #4a4a4a;
         }
 
+
+        /* =====================================
+           BACKGROUND
+        ===================================== */
+
         @keyframes gradientFlow {
+
             0% {
                 background-position: 0% 50%;
             }
@@ -43,60 +65,62 @@
             }
         }
 
-        /* Enhanced Sparkle Effect */
+
+        /* =====================================
+           SPARKLES
+        ===================================== */
+
         .magic-sparkles {
             position: fixed;
+
             top: 0;
             left: 0;
+
             width: 100%;
             height: 100%;
+
             pointer-events: none;
+
             z-index: 1;
         }
 
-        .sparkle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: white;
-            animation: twinkle var(--duration, 4s) ease-in-out infinite;
-            opacity: 0;
-        }
 
-        @keyframes twinkle {
-
-            0%,
-            100% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-
-            50% {
-                opacity: 0.8;
-                transform: scale(1);
-            }
-        }
-
-        /* Generate 50 sparkles with different positions and animations */
         .magic-sparkles::before,
         .magic-sparkles::after {
+
             content: '';
+
             position: absolute;
+
             width: 100%;
             height: 100%;
-            background-image: radial-gradient(circle, white 1px, transparent 1px);
+
+            background-image:
+                radial-gradient(
+                    circle,
+                    white 1px,
+                    transparent 1px
+                );
+
             background-size: 50px 50px;
-            animation: sparkleLayer 8s linear infinite;
+
+            animation:
+                sparkleLayer 8s linear infinite;
+
             opacity: 0.5;
         }
 
+
         .magic-sparkles::after {
+
             animation-delay: -4s;
+
             transform: rotate(45deg);
         }
 
+
         @keyframes sparkleLayer {
+
             0% {
                 transform: translateY(0);
             }
@@ -106,281 +130,119 @@
             }
         }
 
-        /* Floating Hearts */
+
+        /* =====================================
+           FLOATING HEARTS
+        ===================================== */
+
         .floating-hearts {
+
             position: fixed;
+
+            inset: 0;
+
             width: 100%;
             height: 100%;
+
             pointer-events: none;
+
+            overflow: hidden;
+
             z-index: 2;
         }
+
 
         .heart {
+
             position: absolute;
+
+            left: var(--left, 50%);
+
             font-size: 1.5rem;
-            color: rgba(255, 105, 180, 0.6);
-            animation: floatHeart var(--float-duration, 6s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
+
+            color:
+                rgba(255, 105, 180, 0.6);
+
+            animation:
+                floatHeart
+                var(--float-duration, 6s)
+                linear
+                infinite;
+
+            animation-delay:
+                var(--delay, 0s);
         }
+
 
         @keyframes floatHeart {
+
             0% {
-                transform: translate(0, 100vh) rotate(0deg);
-            }
+                transform:
+                    translate(
+                        0,
+                        110vh
+                    )
+                    rotate(0deg);
 
-            100% {
-                transform: translate(var(--translate-x, 0), -100vh) rotate(360deg);
-            }
-        }
-
-        /* Welcome Section */
-        .welcome {
-            text-align: center;
-            padding: 4rem 2rem;
-            position: relative;
-            z-index: 3;
-        }
-
-        .welcome h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #ff69b4;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-            animation: fadeInScale 2s ease;
-        }
-
-        .welcome p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 1.5rem auto;
-            line-height: 1.6;
-            animation: fadeIn 2s ease 0.5s both;
-        }
-
-        /* Enhanced Memory Cards */
-        .memory-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            z-index: 3;
-            position: relative;
-        }
-
-        .memory-card {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .memory-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .memory-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: translateX(-100%);
-            transition: 0.5s;
-        }
-
-        .memory-card:hover::before {
-            transform: translateX(100%);
-        }
-
-        .memory-img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 1rem;
-            transition: transform 0.5s ease;
-        }
-
-        .memory-card:hover .memory-img {
-            transform: scale(1.05);
-        }
-
-        .memory-date {
-            font-family: 'Dancing Script', cursive;
-            color: #ff69b4;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .memory-caption {
-            font-size: 1rem;
-            line-height: 1.5;
-            color: #666;
-        }
-
-        /* Final Message Section */
-        .final-message {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-            margin-top: 3rem;
-            position: relative;
-            z-index: 3;
-        }
-
-        .final-message h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            color: #ff69b4;
-            margin-bottom: 2rem;
-            animation: heartbeat 2s infinite;
-        }
-
-        @keyframes heartbeat {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-        }
-
-        .final-message p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            line-height: 1.8;
-        }
-
-        .goodbye-btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            background: linear-gradient(45deg, #ff69b4, #da70d6);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
-            animation: float 3s infinite ease-in-out;
-        }
-
-        .goodbye-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInScale {
-            0% {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes fadeIn {
-            0% {
                 opacity: 0;
             }
 
-            100% {
+            10% {
                 opacity: 1;
             }
-        }
 
-        /* Generate Hearts */
-        .js-generate-hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.4);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, #ff69b4, #da70d6);
-            border-radius: 6px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .welcome h1 {
-                font-size: 3rem;
+            90% {
+                opacity: 1;
             }
 
-            .memory-container {
-                grid-template-columns: 1fr;
-            }
+            100% {
 
-            .final-message h2 {
-                font-size: 2.5rem;
+                transform:
+                    translate(
+                        var(--translate-x, 0),
+                        -120vh
+                    )
+                    rotate(360deg);
+
+                opacity: 0;
             }
         }
+
+
+        /* =====================================
+           MUSIC BUTTON
+        ===================================== */
+
         .last-music-toggle {
 
             position: fixed;
 
             top:
-            max(
-                16px,
-                env(safe-area-inset-top)
+                max(
+                    16px,
+                    env(safe-area-inset-top)
                 );
 
             right: 16px;
 
-            width: 46px;
-            height: 46px;
+            width: 48px;
+            height: 48px;
 
             border: none;
 
             border-radius: 50%;
 
             background:
-            rgba(255, 105, 180, 0.92);
+                rgba(
+                    255,
+                    105,
+                    180,
+                    0.92
+                );
 
             color: white;
 
-            font-size: 20px;
+            font-size: 21px;
 
             cursor: pointer;
 
@@ -391,218 +253,1196 @@
 
             box-shadow:
                 0 5px 18px
-                rgba(255, 105, 180, 0.35);
+                rgba(
+                    255,
+                    105,
+                    180,
+                    0.35
+                );
 
             z-index: 9999;
 
             -webkit-tap-highlight-color:
                 transparent;
-}
+
+            touch-action: manipulation;
+
+            transition:
+                transform 0.2s ease;
+        }
+
+
+        .last-music-toggle:hover {
+
+            transform: scale(1.08);
+        }
+
+
+        .last-music-toggle:active {
+
+            transform: scale(0.92);
+        }
+
+
+        /* =====================================
+           WELCOME
+        ===================================== */
+
+        .welcome {
+
+            text-align: center;
+
+            padding:
+                5rem 2rem
+                3rem;
+
+            position: relative;
+
+            z-index: 3;
+        }
+
+
+        .welcome h1 {
+
+            font-family:
+                'Dancing Script',
+                cursive;
+
+            font-size: 4rem;
+
+            color: #ff69b4;
+
+            text-shadow:
+                2px 2px 4px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.1
+                );
+
+            animation:
+                fadeInScale
+                2s ease;
+        }
+
+
+        .welcome p {
+
+            font-size: 1.2rem;
+
+            max-width: 650px;
+
+            margin:
+                1.5rem auto 0;
+
+            line-height: 1.7;
+
+            animation:
+                fadeIn
+                2s ease
+                0.5s
+                both;
+        }
+
+
+        /* =====================================
+           MEMORY CARDS
+        ===================================== */
+
+        .memory-container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 2rem;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(280px, 1fr)
+                );
+
+            gap: 2rem;
+
+            position: relative;
+
+            z-index: 3;
+        }
+
+
+        .memory-card {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.9
+                );
+
+            border-radius: 20px;
+
+            padding: 1.5rem;
+
+            box-shadow:
+                0 10px 20px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.1
+                );
+
+            transition:
+                transform 0.5s
+                cubic-bezier(
+                    0.4,
+                    0,
+                    0.2,
+                    1
+                ),
+                box-shadow 0.5s ease;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .memory-card:hover {
+
+            transform:
+                translateY(-10px)
+                scale(1.02);
+
+            box-shadow:
+                0 15px 30px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.15
+                );
+        }
+
+
+        .memory-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    45deg,
+                    transparent,
+                    rgba(
+                        255,
+                        255,
+                        255,
+                        0.4
+                    ),
+                    transparent
+                );
+
+            transform:
+                translateX(-100%);
+
+            transition:
+                0.5s;
+
+            pointer-events: none;
+        }
+
+
+        .memory-card:hover::before {
+
+            transform:
+                translateX(100%);
+        }
+
+
+        .memory-img {
+
+            width: 100%;
+
+            height: 250px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            margin-bottom: 1rem;
+
+            display: block;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+
+        .memory-card:hover
+        .memory-img {
+
+            transform:
+                scale(1.04);
+        }
+
+
+        .memory-date {
+
+            font-family:
+                'Dancing Script',
+                cursive;
+
+            color: #ff69b4;
+
+            font-size: 1.5rem;
+
+            margin-bottom:
+                0.6rem;
+        }
+
+
+        .memory-caption {
+
+            font-size: 1rem;
+
+            line-height: 1.6;
+
+            color: #666;
+        }
+
+
+        /* =====================================
+           FINAL MESSAGE
+        ===================================== */
+
+        .final-message {
+
+            text-align: center;
+
+            padding:
+                4rem 2rem;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.3
+                );
+
+            backdrop-filter:
+                blur(10px);
+
+            -webkit-backdrop-filter:
+                blur(10px);
+
+            margin-top:
+                3rem;
+
+            position: relative;
+
+            z-index: 3;
+        }
+
+
+        .final-message h2 {
+
+            font-family:
+                'Dancing Script',
+                cursive;
+
+            font-size: 3rem;
+
+            color: #ff69b4;
+
+            margin-bottom: 2rem;
+
+            animation:
+                heartbeat
+                2s infinite;
+        }
+
+
+        .final-message p {
+
+            font-size: 1.2rem;
+
+            max-width: 800px;
+
+            margin:
+                0 auto 2rem;
+
+            line-height: 1.8;
+        }
+
+
+        .goodbye-btn {
+
+            display: inline-block;
+
+            padding:
+                1rem 2rem;
+
+            font-size: 1.1rem;
+
+            background:
+                linear-gradient(
+                    45deg,
+                    #ff69b4,
+                    #da70d6
+                );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: default;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 5px 15px
+                rgba(
+                    255,
+                    105,
+                    180,
+                    0.4
+                );
+
+            animation:
+                floatButton
+                3s infinite
+                ease-in-out;
+        }
+
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.07);
+            }
+        }
+
+
+        @keyframes floatButton {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-8px);
+            }
+        }
+
+
+        @keyframes fadeInScale {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.8);
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        @keyframes fadeIn {
+
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+        /* =====================================
+           SCROLLBAR
+        ===================================== */
+
+        ::-webkit-scrollbar {
+
+            width: 10px;
+        }
+
+
+        ::-webkit-scrollbar-track {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.4
+                );
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+
+            background:
+                linear-gradient(
+                    45deg,
+                    #ff69b4,
+                    #da70d6
+                );
+
+            border-radius:
+                6px;
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .welcome {
+
+                padding:
+                    5rem 1.2rem
+                    2rem;
+            }
+
+
+            .welcome h1 {
+
+                font-size:
+                    2.7rem;
+
+                line-height: 1.15;
+            }
+
+
+            .welcome p {
+
+                font-size:
+                    1rem;
+
+                line-height:
+                    1.6;
+            }
+
+
+            .memory-container {
+
+                grid-template-columns:
+                    1fr;
+
+                padding:
+                    1rem;
+
+                gap:
+                    1.3rem;
+            }
+
+
+            .memory-card {
+
+                padding:
+                    1rem;
+
+                border-radius:
+                    18px;
+            }
+
+
+            .memory-img {
+
+                height:
+                    auto;
+
+                max-height:
+                    450px;
+
+                object-fit:
+                    cover;
+            }
+
+
+            .memory-date {
+
+                font-size:
+                    1.35rem;
+            }
+
+
+            .memory-caption {
+
+                font-size:
+                    0.95rem;
+            }
+
+
+            .final-message {
+
+                padding:
+                    3rem 1.2rem;
+            }
+
+
+            .final-message h2 {
+
+                font-size:
+                    2.3rem;
+            }
+
+
+            .final-message p {
+
+                font-size:
+                    1rem;
+
+                line-height:
+                    1.7;
+            }
+
+
+            .goodbye-btn {
+
+                font-size:
+                    1rem;
+
+                padding:
+                    0.9rem 1.5rem;
+            }
+        }
+
+
+        @media (max-width: 420px) {
+
+            .welcome h1 {
+
+                font-size:
+                    2.3rem;
+            }
+
+
+            .welcome {
+
+                padding-top:
+                    4.5rem;
+            }
+
+
+            .last-music-toggle {
+
+                width: 44px;
+
+                height: 44px;
+
+                right: 12px;
+            }
+        }
+
+
+        /* Remove desktop hover animations
+           on touch devices */
+
+        @media (hover: none),
+        (pointer: coarse) {
+
+            .memory-card:hover {
+
+                transform: none;
+
+                box-shadow:
+                    0 10px 20px
+                    rgba(
+                        0,
+                        0,
+                        0,
+                        0.1
+                    );
+            }
+
+
+            .memory-card:hover
+            .memory-img {
+
+                transform: none;
+            }
+
+
+            .last-music-toggle:hover {
+
+                transform: none;
+            }
+        }
     </style>
+
 </head>
 
+
 <body>
+
+
+    <!-- ===================================
+         MUSIC CONTROL
+    ==================================== -->
+
     <button
         id="musicToggle"
         class="last-music-toggle"
+        type="button"
         aria-label="Play or pause music"
     >
+        🎵
+    </button>
+
+
+
+    <!-- ===================================
+         BACKGROUND EFFECTS
+    ==================================== -->
+
     <div class="magic-sparkles"></div>
+
+
     <div class="floating-hearts">
-        <!-- Hearts will be generated via CSS -->
-        <div class="heart" style="--float-duration: 6s; --delay: 0s; --translate-x: 20px;">💝</div>
-        <div class="heart" style="--float-duration: 8s; --delay: 1s; --translate-x: -30px;">💖</div>
-        <div class="heart" style="--float-duration: 7s; --delay: 2s; --translate-x: 40px;">💗</div>
-        <div class="heart" style="--float-duration: 9s; --delay: 3s; --translate-x: -20px;">💓</div>
-        <div class="heart" style="--float-duration: 5s; --delay: 4s; --translate-x: 30px;">💕</div>
+
+        <div
+            class="heart"
+            style="
+                --left: 10%;
+                --float-duration: 6s;
+                --delay: 0s;
+                --translate-x: 20px;
+            "
+        >
+            💝
+        </div>
+
+
+        <div
+            class="heart"
+            style="
+                --left: 28%;
+                --float-duration: 8s;
+                --delay: 1s;
+                --translate-x: -30px;
+            "
+        >
+            💖
+        </div>
+
+
+        <div
+            class="heart"
+            style="
+                --left: 50%;
+                --float-duration: 7s;
+                --delay: 2s;
+                --translate-x: 40px;
+            "
+        >
+            💗
+        </div>
+
+
+        <div
+            class="heart"
+            style="
+                --left: 72%;
+                --float-duration: 9s;
+                --delay: 3s;
+                --translate-x: -20px;
+            "
+        >
+            💓
+        </div>
+
+
+        <div
+            class="heart"
+            style="
+                --left: 90%;
+                --float-duration: 5s;
+                --delay: 4s;
+                --translate-x: 30px;
+            "
+        >
+            💕
+        </div>
+
     </div>
+
+
+
+    <!-- ===================================
+         WELCOME
+    ==================================== -->
 
     <section class="welcome">
-        <h1>Our Beautiful Moments Together</h1>
-        <p>Every moment spent with you has been magical. Let's cherish these precious memories ...</p>
+
+        <h1>
+            Our Beautiful Moments Together
+        </h1>
+
+        <p>
+            Who would've thought a random meeting on Reddit
+            would turn into something this special?
+            Even with all the miles between us,
+            you've become such an important part of my life. 💗
+        </p>
+
     </section>
 
+
+
+    <!-- ===================================
+         MEMORIES
+    ==================================== -->
+
     <div class="memory-container">
+
+
         <div class="memory-card">
-            <img src="./d1.jpg" alt="First Date" class="memory-img">
-            <div class="memory-date">Her Smile Says It All</div>
-            <div class="memory-caption">You’re truly one of the sweetest girls I know, and I feel lucky to have a sis
-                like you.❤️</div>
+
+            <img
+                src="d1.jpg"
+                alt="Beautiful Memory"
+                class="memory-img"
+            >
+
+            <div class="memory-date">
+                Her Smile Says It All
+            </div>
+
+            <div class="memory-caption">
+                You're genuinely one of the sweetest
+                and most special people I've met,
+                and I'm really glad our paths crossed. ❤️
+            </div>
+
         </div>
+
+
+
         <div class="memory-card">
-            <img src="./d2.jpg" alt="Beach Day" class="memory-img">
-            <div class="memory-date">Together Vibes</div>
-            <div class="memory-caption">May your journey ahead be filled with happiness, success, and endless
-                smiles.😊💕</div>
+
+            <img
+                src="d2.jpg"
+                alt="Beautiful Memory"
+                class="memory-img"
+            >
+
+            <div class="memory-date">
+                Together, Even From Miles Away
+            </div>
+
+            <div class="memory-caption">
+                Distance might keep us apart physically,
+                but somehow you still manage to feel
+                incredibly close to me. 😊💕
+            </div>
+
         </div>
+
+
+
         <div class="memory-card">
-            <img src="./d3.jpg" alt="Movie Night" class="memory-img">
-            <div class="memory-date">Pretty Soul</div>
-            <div class="memory-caption">Keep being the amazing person you are—you make every moment brighter.🌸💖</div>
+
+            <img
+                src="d3.jpg"
+                alt="Beautiful Memory"
+                class="memory-img"
+            >
+
+            <div class="memory-date">
+                Pretty Soul
+            </div>
+
+            <div class="memory-caption">
+                Keep being the amazing person you are.
+                You make ordinary conversations and
+                little moments feel a lot more special. 🌸💖
+            </div>
+
         </div>
+
 
     </div>
 
+
+
+    <!-- ===================================
+         FINAL MESSAGE
+    ==================================== -->
+
     <section class="final-message">
-        <h2>Thank You for the Memories</h2>
-        <p>Every laugh, every chat, and every moment we’ve shared has been truly special.💫<br>
-            I’m so grateful for the bond we have, and for the positivity you always bring into my life.<br>
-            On your birthday, I just wish for endless happiness, love, and success to come your way.🌸</p>
-        <p>You deserve all the joy in the world—keep shining and spreading your beautiful energy.✨</p>
-        <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
+
+        <h2>
+            Thank You for the Memories
+        </h2>
+
+
+        <p>
+            Every laugh, every chat, every stupid little argument,
+            and every moment we've shared has become special to me. 💫
+            <br><br>
+
+            I still find it crazy that out of all the people
+            on the internet, we somehow found each other.
+            Even with the distance between us,
+            I'm really grateful for what we have. 💗
+        </p>
+
+
+        <p>
+            On your birthday, I just hope this year brings you
+            lots of happiness, success, peace, and everything
+            you've been wishing for. 🌸
+            <br><br>
+
+            And yes... maybe a little less anger too 😭😂❤️
+        </p>
+
+
+        <div class="goodbye-btn">
+            Until We Meet Again 💝
+        </div>
+
     </section>
+
+
+
+    <!-- ===================================
+         BACKGROUND MUSIC
+    ==================================== -->
+
     <audio
-    id="bgMusic"
-    loop
-    preload="auto"
->
-    <source
-        src="music/birthdaysong.mp3"
-        type="audio/mpeg"
+        id="bgMusic"
+        loop
+        preload="auto"
     >
-</audio>
+
+        <source
+            src="music/birthdaysong.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
 
 
-<script>
 
-    const bgMusic =
-        document.getElementById(
-            'bgMusic'
-        );
+    <!-- ===================================
+         MUSIC JAVASCRIPT
+    ==================================== -->
 
-    const musicToggle =
-        document.getElementById(
-            'musicToggle'
-        );
+    <script>
 
-
-    const savedTime =
-        sessionStorage.getItem(
-            'musicTime'
-        );
-
-
-    if (
-        savedTime !== null &&
-        bgMusic
-        ) {
-
-        const time =
-            Number(savedTime);
-
-        if (!Number.isNaN(time)) {
-
-            bgMusic.currentTime =
-                time;
-            }
-        }
-
-
-    if (bgMusic) {
-
-        bgMusic.volume =
-            0.4;
-        }
-
-
-    function updateMusicButton() {
-
-        if (
-            !musicToggle ||
-            !bgMusic
-        ) return;
-
-
-        musicToggle.textContent =
-            bgMusic.paused
-                ? '🔇'
-                : '🎵';
-        }
-
-
-    async function playMusic() {
-
-        if (!bgMusic) return;
-
-
-        try {
-
-            await bgMusic.play();
-
-            sessionStorage.setItem(
-                'musicShouldPlay',
-                'true'
+        const bgMusic =
+            document.getElementById(
+                'bgMusic'
             );
 
-        } catch (error) {
 
-            console.log(
-                'Waiting for user interaction to resume music.'
+        const musicToggle =
+            document.getElementById(
+                'musicToggle'
             );
-        }
-        updateMusicButton();
-    }
 
 
-    if (
-        sessionStorage.getItem(
-            'musicShouldPlay'
-        ) === 'true'
-        ) {
-
-        playMusic();
-        }
+        const savedTime =
+            sessionStorage.getItem(
+                'musicTime'
+            );
 
 
-    if (
-        musicToggle &&
-        bgMusic
-    ) {
+        /* ================================
+           Restore music position
+        ================================ */
 
-        musicToggle.addEventListener(
-            'click',
-            async () => {
+        function restoreMusicPosition() {
 
-                if (bgMusic.paused) {
-
-                    await playMusic();
-
-                } else {
-
-                    bgMusic.pause();
-
-                    sessionStorage.setItem(
-                        'musicShouldPlay',
-                        'false'
-                    );
-
-                    updateMusicButton();
-                }
+            if (
+                !bgMusic ||
+                savedTime === null
+            ) {
+                return;
             }
-        );
-    }
 
 
-    if (bgMusic) {
+            const time =
+                Number(savedTime);
 
-        bgMusic.addEventListener(
-            'timeupdate',
-            () => {
 
-                sessionStorage.setItem(
-                    'musicTime',
-                    String(
-                        bgMusic.currentTime
-                    )
+            if (
+                Number.isNaN(time)
+            ) {
+                return;
+            }
+
+
+            try {
+
+                bgMusic.currentTime =
+                    time;
+
+            } catch (error) {
+
+                console.log(
+                    'Could not restore music position:',
+                    error
                 );
             }
+        }
+
+
+        if (bgMusic) {
+
+            bgMusic.volume =
+                0.4;
+
+
+            if (
+                bgMusic.readyState >= 1
+            ) {
+
+                restoreMusicPosition();
+
+            } else {
+
+                bgMusic.addEventListener(
+                    'loadedmetadata',
+                    restoreMusicPosition,
+                    {
+                        once: true
+                    }
+                );
+            }
+        }
+
+
+
+        /* ================================
+           Update music icon
+        ================================ */
+
+        function updateMusicButton() {
+
+            if (
+                !musicToggle ||
+                !bgMusic
+            ) {
+                return;
+            }
+
+
+            musicToggle.textContent =
+                bgMusic.paused
+                    ? '🔇'
+                    : '🎵';
+        }
+
+
+
+        /* ================================
+           Start / resume music
+        ================================ */
+
+        async function playMusic() {
+
+            if (!bgMusic) {
+                return;
+            }
+
+
+            try {
+
+                await bgMusic.play();
+
+
+                sessionStorage.setItem(
+                    'musicShouldPlay',
+                    'true'
+                );
+
+
+            } catch (error) {
+
+                console.log(
+                    'Browser blocked autoplay. Waiting for interaction.'
+                );
+            }
+
+
+            updateMusicButton();
+        }
+
+
+
+        /* ================================
+           Try automatically
+        ================================ */
+
+        if (
+            sessionStorage.getItem(
+                'musicShouldPlay'
+            ) === 'true'
+        ) {
+
+            playMusic();
+        }
+
+
+
+        /* ================================
+           Music button
+        ================================ */
+
+        if (
+            musicToggle &&
+            bgMusic
+        ) {
+
+            musicToggle.addEventListener(
+                'click',
+                async () => {
+
+                    if (
+                        bgMusic.paused
+                    ) {
+
+                        await playMusic();
+
+                    } else {
+
+                        bgMusic.pause();
+
+
+                        sessionStorage.setItem(
+                            'musicShouldPlay',
+                            'false'
+                        );
+
+
+                        updateMusicButton();
+                    }
+                }
+            );
+        }
+
+
+
+        /* ================================
+           Mobile autoplay fallback
+
+           If browser blocks autoplay,
+           the first tap anywhere on the
+           final page attempts to continue
+           the music.
+        ================================ */
+
+        document.addEventListener(
+            'pointerdown',
+            async () => {
+
+                if (
+                    !bgMusic ||
+                    !bgMusic.paused
+                ) {
+                    return;
+                }
+
+
+                if (
+                    sessionStorage.getItem(
+                        'musicShouldPlay'
+                    ) === 'true'
+                ) {
+
+                    await playMusic();
+                }
+
+            },
+            {
+                once: true
+            }
         );
-    }
 
 
-    updateMusicButton();
 
-</script>
+        /* ================================
+           Continuously remember timestamp
+        ================================ */
+
+        if (bgMusic) {
+
+            bgMusic.addEventListener(
+                'timeupdate',
+                () => {
+
+                    sessionStorage.setItem(
+                        'musicTime',
+                        String(
+                            bgMusic.currentTime
+                        )
+                    );
+                }
+            );
+
+
+            bgMusic.addEventListener(
+                'play',
+                updateMusicButton
+            );
+
+
+            bgMusic.addEventListener(
+                'pause',
+                updateMusicButton
+            );
+        }
+
+
+
+        updateMusicButton();
+
+    </script>
+
+
 </body>
 
 </html>
