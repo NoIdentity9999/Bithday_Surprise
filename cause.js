@@ -430,7 +430,7 @@ function activateStoryMode() {
 
 
     shuffleButton.textContent =
-        'Enter Our Storylane 💫';
+        'There’s More ✨';
 
 
     shuffleButton.classList.add(

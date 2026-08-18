@@ -611,7 +611,7 @@
 
             border-radius: 50px;
 
-            cursor: default;
+            cursor: pointer;
 
             text-decoration: none;
 
@@ -909,6 +909,102 @@
                 transform: none;
             }
         }
+
+        /* =====================================
+           GOODBYE POPUP
+        ===================================== */
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 20, 50, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 10000;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-box {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.show .popup-box {
+            transform: scale(1);
+        }
+
+        .popup-heart {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .popup-box h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff69b4;
+            margin-bottom: 1rem;
+        }
+
+        .popup-box p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-close {
+            border: none;
+            background: linear-gradient(45deg, #ff69b4, #da70d6);
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.35);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .popup-close:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 480px) {
+            .popup-box {
+                padding: 1.6rem 1.2rem;
+                border-radius: 20px;
+            }
+
+            .popup-box h3 {
+                font-size: 1.9rem;
+            }
+
+            .popup-box p {
+                font-size: 0.98rem;
+            }
+        }
+
     </style>
 
 </head>
@@ -1139,11 +1235,51 @@
         </p>
 
 
-        <div class="goodbye-btn">
-            Until We Meet Again 💝
-        </div>
+        <button
+            id="goodbyeBtn"
+            class="goodbye-btn"
+            type="button"
+        >
+            Until We Meet IRL 💝
+        </button>
 
     </section>
+
+
+    <!-- ===================================
+         GOODBYE POPUP
+    ==================================== -->
+
+    <div
+        id="goodbyePopup"
+        class="popup-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="goodbyePopupTitle"
+    >
+        <div class="popup-box">
+
+            <div class="popup-heart">💗</div>
+
+            <h3 id="goodbyePopupTitle">
+                Leaving me so soon? 🥺
+            </h3>
+
+            <p>
+                But okie cutie, I hope you liked this
+                little surprise from my end. 💕
+            </p>
+
+            <button
+                id="closePopup"
+                class="popup-close"
+                type="button"
+            >
+                Okayyy 💗
+            </button>
+
+        </div>
+    </div>
 
 
 
@@ -1436,6 +1572,99 @@
             );
         }
 
+
+
+
+        /* ================================
+           Goodbye popup
+        ================================ */
+
+        const goodbyeBtn =
+            document.getElementById(
+                'goodbyeBtn'
+            );
+
+        const goodbyePopup =
+            document.getElementById(
+                'goodbyePopup'
+            );
+
+        const closePopup =
+            document.getElementById(
+                'closePopup'
+            );
+
+
+        function openGoodbyePopup() {
+
+            if (!goodbyePopup) return;
+
+            goodbyePopup.classList.add(
+                'show'
+            );
+        }
+
+
+        function closeGoodbyePopup() {
+
+            if (!goodbyePopup) return;
+
+            goodbyePopup.classList.remove(
+                'show'
+            );
+        }
+
+
+        if (goodbyeBtn) {
+
+            goodbyeBtn.addEventListener(
+                'click',
+                openGoodbyePopup
+            );
+        }
+
+
+        if (closePopup) {
+
+            closePopup.addEventListener(
+                'click',
+                closeGoodbyePopup
+            );
+        }
+
+
+        if (goodbyePopup) {
+
+            goodbyePopup.addEventListener(
+                'click',
+                (event) => {
+
+                    if (
+                        event.target ===
+                        goodbyePopup
+                    ) {
+                        closeGoodbyePopup();
+                    }
+                }
+            );
+        }
+
+
+        document.addEventListener(
+            'keydown',
+            (event) => {
+
+                if (
+                    event.key === 'Escape' &&
+                    goodbyePopup &&
+                    goodbyePopup.classList.contains(
+                        'show'
+                    )
+                ) {
+                    closeGoodbyePopup();
+                }
+            }
+        );
 
 
         updateMusicButton();
